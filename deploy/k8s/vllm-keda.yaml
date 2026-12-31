@@ -1,0 +1,15 @@
+# Autoscale vLLM on queue depth. Requires KEDA and a Prometheus scraping vLLM's /metrics.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: vllm}
+spec:
+  scaleTargetRef: {name: vllm}
+  minReplicaCount: 1          # keep one warm: cold start is minutes
+  maxReplicaCount: 4          # bounded by GPU budget
+  cooldownPeriod: 600         # scale down slowly
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc:9090   # change to your Prometheus
+        query: avg(vllm:num_requests_waiting)
+        threshold: "4"        # add a replica when avg queue per replica exceeds this

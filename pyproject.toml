@@ -1,0 +1,23 @@
+[project]
+name = "agentkit"
+version = "0.1.0"
+description = "Small, dependency-light building blocks for the agent tutorial"
+requires-python = ">=3.10"
+dependencies = ["openai>=1.40"]
+
+[project.optional-dependencies]
+notebooks = ["pandas", "datasets", "sentence-transformers", "numpy", "jupyter",
+             "langgraph", "langgraph-checkpoint-sqlite", "langchain-openai",
+             "matplotlib", "httpx"]
+serve = ["fastapi", "uvicorn"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

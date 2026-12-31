@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.env
+*.sqlite
+*.db
+traces.jsonl
+.cache/
